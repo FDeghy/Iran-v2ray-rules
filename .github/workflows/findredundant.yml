@@ -31,7 +31,7 @@ jobs:
 
       - name: Get domains
         run: |
-          curl --connect-timeout 15 -fsSL https://github.com/bootmortis/iran-hosted-domains/releases/latest/download/domains.txt | grep -Ev ".+\.ir$" | sort -u > domains.txt
+          curl --connect-timeout 15 -fsSL https://github.com/FDeghy/iran-hosted-domains/releases/latest/download/domains.txt | grep -Ev ".+\.ir$" | sort -u > domains.txt
           [[ -s domains.txt ]] || { echo "::error::downloaded domains.txt is empty, aborting"; exit 1; }
 
       - name: Check Domains with Cloudflare

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-gh release download -p domains.txt --repo bootmortis/iran-hosted-domains
+gh release download -p domains.txt --repo FDeghy/iran-hosted-domains
 cat domains.txt | grep -Ev ".+\.ir$" | sed '1 a\ir\nxn--mgba3a4f16a' | LC_ALL=C sort -u > ir.txt
 cp ir.txt ir-lite.txt
 mv ir.txt ir-lite.txt domains
