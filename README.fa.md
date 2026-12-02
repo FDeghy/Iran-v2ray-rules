@@ -466,10 +466,10 @@
 <li>کلیه دسته بندی ها موجود در مخزن <a href="https://github.com/v2fly/domain-list-community">domain-list-community</a> پشتبانی می شوند، به علاوه موارد زیر:</li>
 
 <li><code>geosite:ir</code></li>
-  <p align="right">دربر گیرنده وبسایت های ایرانی به غیر از دامنه های "ir." و قوانینی جهت بایپس کردن کلیه دامنه های "ir.".</p>
+  <p align="right">از <code>ir.txt</code> ساخته می‌شود و همهٔ دامنه‌های فهرست Iran Hosted Domains، از جمله ورودی‌های جداگانهٔ <code>.ir</code> و <code>.ایران</code>، را حفظ می‌کند. قواعد تطبیق پسوند برای همهٔ دامنه‌های <code>.ir</code> و <code>.ایران</code> نیز اضافه می‌شوند.</p>
 
 <li><code>geosite:category-ir</code></li>
-  <p align="right">کپی از "geosite:ir" پس از حذف دامنه‌های غیرفعال. همه دامنه‌های IR هر 24 ساعت جهت یافتن دامنه‌های غیرفعال بررسی می‌شوند.</p>
+  <p align="right">از <code>ir-lite.txt</code> ساخته می‌شود. ورودی‌های فهرست منبع که به <code>.ir</code> ختم می‌شوند فیلتر می‌شوند و قواعد تطبیق پسوند برای همهٔ دامنه‌های <code>.ir</code> و <code>.ایران</code> اضافه می‌شوند.</p>
 
 <li><code>geosite:ads</code></li>
   <p align="right">دربر گیرنده لیستی از دامنه های تبلیغاتی ایرانی.</p>
@@ -503,10 +503,10 @@
 
 <ul dir="rtl">
 <li><code>geosite:ir</code></li>
-  <p align="right">دربر گیرنده وبسایت های ایرانی به غیر از دامنه های "ir." و قوانینی جهت بایپس کردن کلیه دامنه های "ir.".</p>
+  <p align="right">از <code>ir.txt</code> ساخته می‌شود و همهٔ دامنه‌های فهرست Iran Hosted Domains، از جمله ورودی‌های جداگانهٔ <code>.ir</code> و <code>.ایران</code>، را حفظ می‌کند. قواعد تطبیق پسوند برای همهٔ دامنه‌های <code>.ir</code> و <code>.ایران</code> نیز اضافه می‌شوند.</p>
 
 <li><code>geosite:category-ir</code></li>
-  <p align="right">کپی از "geosite:ir" پس از حذف دامنه‌های غیرفعال. همه دامنه‌های IR هر 24 ساعت جهت یافتن دامنه‌های غیرفعال بررسی می‌شوند.</p>
+  <p align="right">از <code>ir-lite.txt</code> ساخته می‌شود. ورودی‌های فهرست منبع که به <code>.ir</code> ختم می‌شوند فیلتر می‌شوند و قواعد تطبیق پسوند برای همهٔ دامنه‌های <code>.ir</code> و <code>.ایران</code> اضافه می‌شوند.</p>
 
 <li><code>geosite:ads</code></li>
   <p align="right">دربر گیرنده لیستی از دامنه های تبلیغاتی ایرانی.</p>

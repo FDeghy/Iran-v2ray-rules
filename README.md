@@ -490,11 +490,10 @@ Same as `cdn-ip.dat` but in Maxmind's MMDB format.
 - All categories from [domain-list-community](https://github.com/v2fly/domain-list-community) are supported, plus the following categories:
 
 - `geosite:ir`  
-  Contains non-ir TLD Iranian domains (e.g. `.com` `.net` `.org` etc.) and rules to bypass all `.ir` domains.
+  Built from `ir.txt`, which keeps every domain from Iran Hosted Domains, including individual `.ir` and `.ایران` entries. It also includes suffix rules for all `.ir` and `.ایران` domains.
 
 - `geosite:category-ir`  
-  Mirror of `geosite:ir` with inactive domains removed.
-  All IR domains get checked every 24 hours for inactive domains.
+  Built from `ir-lite.txt`, which filters out source entries ending in `.ir` and includes suffix rules for all `.ir` and `.ایران` domains.
 
 - `geosite:ads`  
   Contains a list of Persian advertisement and tracking domains.
@@ -526,11 +525,10 @@ Same as `cdn-ip.dat` but in Maxmind's MMDB format.
   <summary><strong>Categories in <code>geosite-lite.dat</code></strong></summary>
 
 - `geosite:ir`  
-  Contains non-ir TLD Iranian domains (e.g. `.com` `.net` `.org` etc.) and rules to bypass all `.ir` domains.
+  Built from `ir.txt`, which keeps every domain from Iran Hosted Domains, including individual `.ir` and `.ایران` entries. It also includes suffix rules for all `.ir` and `.ایران` domains.
 
 - `geosite:category-ir`  
-  Mirror of `geosite:ir` with inactive domains removed.
-  All IR domains get checked every 24 hours for inactive domains.
+  Built from `ir-lite.txt`, which filters out source entries ending in `.ir` and includes suffix rules for all `.ir` and `.ایران` domains.
 
 - `geosite:ads`  
   Contains a list of Persian advertisement and tracking domains.
