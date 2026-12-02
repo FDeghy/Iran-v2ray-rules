@@ -1,23 +1,63 @@
 #!/bin/bash
 
-gh api https://api.github.com/repos/MasterKia/PersianBlocker/contents/PersianBlockerAds-Domains.txt -H "Accept: application/vnd.github.raw" > ads-raw.txt
-gh api https://api.github.com/repos/MasterKia/PersianBlocker/contents/PersianBlockerTrackers-Domains.txt -H "Accept: application/vnd.github.raw" >> ads-raw.txt
-cat ads-raw.txt | sed -e 's/^\(|\|\*\|\.\|\-\|0\.0\.0\.0\|127\.0\.0\.1\)*//g' -e 's/\^.*$//g' -e '/!\|?\|@\|#\|\*\|_\|\\\|\/\|\[\|]\|\[\|\([0-9]\{1,3\}\.\)\{3\}[0-9]\{1,3\}/d' -e '/\.$/d' -e '/^\s*$/d' | awk '{$1=$1};1' | dos2unix | idn2 --no-alabelroundtrip --no-tr46 | LC_ALL=C sort -u > ads.txt
-cat ads-raw.txt > category-ads-all-raw.txt
-gh api https://api.github.com/repos/hagezi/dns-blocklists/contents/wildcard/light-onlydomains.txt -H "Accept: application/vnd.github.raw" >> category-ads-all-raw.txt
-gh api https://api.github.com/repos/jerryn70/GoodbyeAds/contents/Extension/GoodbyeAds-Samsung-AdBlock.txt -H "Accept: application/vnd.github.raw" >> category-ads-all-raw.txt
-gh api https://api.github.com/repos/jerryn70/GoodbyeAds/contents/Extension/GoodbyeAds-Xiaomi-Extension.txt -H "Accept: application/vnd.github.raw" >> category-ads-all-raw.txt
+set -euo pipefail
 
-cat category-ads-all-raw.txt | sed -e 's/^\(|\|\*\|\.\|\-\|0\.0\.0\.0\|127\.0\.0\.1\)*//g' -e 's/\^.*$//g' -e '/!\|?\|@\|#\|\*\|_\|\\\|\/\|\[\|]\|\[\|\([0-9]\{1,3\}\.\)\{3\}[0-9]\{1,3\}/d' -e '/\.$/d' -e '/^\s*$/d' | awk '{$1=$1};1' | dos2unix | idn2 --no-alabelroundtrip --no-tr46 | LC_ALL=C sort -u > category-ads-all-temp.txt
+work_dir=$(mktemp -d domains/.ads.XXXXXXXX)
+trap 'rm -rf -- "$work_dir"' EXIT
 
-gh api https://api.github.com/repos/AdguardTeam/AdGuardSDNSFilter/contents/Filters/exclusions.txt -H "Accept: application/vnd.github.raw" > whitelist-raw.txt
-gh api https://api.github.com/repos/AdguardTeam/AdGuardSDNSFilter/contents/Filters/exceptions.txt -H "Accept: application/vnd.github.raw" >> whitelist-raw.txt
+download_list() {
+    gh api "$1" -H "Accept: application/vnd.github.raw" || return
+    printf '\n'
+}
 
-cat whitelist-raw.txt | sed -e 's/^\(|\|@\|\*\|\.\|\-\|0\.0\.0\.0\|127\.0\.0\.1\)*//g' -e 's/\^.*$//g' -e '/!\|?\|@\|#\|\*\|_\|\\\|\/\|\[\|]\|\[\|\([0-9]\{1,3\}\.\)\{3\}[0-9]\{1,3\}/d' -e '/\.$/d' -e '/^\s*$/d' | awk '{$1=$1};1' | dos2unix | idn2 --no-alabelroundtrip --no-tr46 | LC_ALL=C sort -u > whitelist-temp.txt
+normalize_domains() {
+    local prefix="$1"
+    shift
+    sed -e 's/\r$//' -e 's/^[[:space:]]*//' \
+        -e 's/^\(0\.0\.0\.0\|127\.0\.0\.1\)[[:space:]]\+//' \
+        -e "s/^[$prefix]*//" -e 's/\^.*$//' -e 's/[[:space:]]*$//' \
+        -e '/!\|?\|@\|#\|\*\|_\|\\\|\/\|\[\|\]\|\([0-9]\{1,3\}\.\)\{3\}[0-9]\{1,3\}/d' \
+        -e '/\.$/d' -e '/^$/d' "$@" |
+        idn2 --no-alabelroundtrip --no-tr46 |
+        sed 's/\r$//' |
+        LC_ALL=C sort -u
+}
 
-comm -23 category-ads-all-temp.txt whitelist-temp.txt > category-ads-all-temp-temp.txt
-sed -e 's/^/\./' -e 's/\./\\./g' -e 's/\-/\\-/g' -e 's/$/\$/' category-ads-all-temp-temp.txt > category-ads-all-sub.txt
-cat category-ads-all-temp-temp.txt | LC_ALL=C grep -f category-ads-all-sub.txt | LC_ALL=C sort -u > category-ads-all-redundant-sub.txt
-comm -23 category-ads-all-temp-temp.txt category-ads-all-redundant-sub.txt > category-ads-all.txt
-rm -f category-ads-all-raw.txt whitelist-raw.txt category-ads-all-temp.txt whitelist-temp.txt
-mv ads.txt category-ads-all.txt domains
+{
+    download_list repos/PersianBlocker/PersianBlocker/contents/PersianBlockerAds-Domains.txt
+    download_list repos/PersianBlocker/PersianBlocker/contents/PersianBlockerTrackers-Domains.txt
+} > "$work_dir/persian-blocker.txt"
+
+{
+    download_list repos/hagezi/dns-blocklists/contents/wildcard/light-onlydomains.txt
+    download_list repos/jerryn70/GoodbyeAds/contents/Extension/GoodbyeAds-Samsung-AdBlock.txt
+    download_list repos/jerryn70/GoodbyeAds/contents/Extension/GoodbyeAds-Xiaomi-Extension.txt
+} > "$work_dir/additional.txt"
+
+{
+    download_list repos/AdguardTeam/AdGuardSDNSFilter/contents/Filters/exclusions.txt
+    download_list repos/AdguardTeam/AdGuardSDNSFilter/contents/Filters/exceptions.txt
+} > "$work_dir/exceptions.txt"
+
+normalize_domains '|*.-' "$work_dir/persian-blocker.txt" > "$work_dir/ads.txt"
+normalize_domains '|*.-' "$work_dir/persian-blocker.txt" "$work_dir/additional.txt" > "$work_dir/combined.txt"
+normalize_domains '|@*.-' "$work_dir/exceptions.txt" > "$work_dir/allowlist.txt"
+
+LC_ALL=C comm -23 "$work_dir/combined.txt" "$work_dir/allowlist.txt" |
+    LC_ALL=C awk '
+        { domains[$0] = 1 }
+        END {
+            for (domain in domains) {
+                parent = domain
+                while (sub(/^[^.]+\./, "", parent)) {
+                    if (parent in domains)
+                        break
+                }
+                if (!(parent in domains))
+                    print domain
+            }
+        }
+    ' |
+    LC_ALL=C sort > "$work_dir/category-ads-all.txt"
+
+mv -- "$work_dir/ads.txt" "$work_dir/category-ads-all.txt" domains/

@@ -564,7 +564,7 @@ All contributions are welcome and appreciated. You can contribute to this projec
 
 1. Contribute to its upstream sources  
    Do you know a Domain that should be bypassed? report it to [Iran Hosted Domains](https://github.com/bootmortis/iran-hosted-domains)  
-   Do you know a Persian advertisement domain that should be blocked or a false positive? report it to [PersianBlocker](https://github.com/MasterKia/PersianBlocker)  
+   Do you know a Persian advertisement domain that should be blocked or a false positive? report it to [PersianBlocker](https://github.com/PersianBlocker/PersianBlocker)
    Do you know... OK, you got the idea!
 2. Contribute directly to this project  
    Report issues, open pull requests, suggest new sources or categories or any idea, in general, to make this repository more useful for everyone.
@@ -609,7 +609,7 @@ All rights are reserved for All upstream sources used in this project according 
 | Source                 | Maintainer            | Home Page                                                       | License                                                                         | Category        |
 | ---------------------- | --------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------- |
 | Iran Hosted Domains    | bootmortis            | [FDeghy fork](https://github.com/FDeghy/iran-hosted-domains)  | [MIT](https://github.com/bootmortis/iran-hosted-domains/blob/main/LICENSE)      | ir              |
-| PersianBlocker         | MasterKia             | [Home Page](https://github.com/MasterKia/PersianBlocker)        | [AGPL-3.0](https://github.com/MasterKia/PersianBlocker/blob/main/LICENSE)       | ads             |
+| PersianBlocker         | MasterKia             | [Home Page](https://github.com/PersianBlocker/PersianBlocker)      | [AGPL-3.0](https://github.com/PersianBlocker/PersianBlocker/blob/main/LICENSE)       | ads             |
 | DNS Blocklists         | Hagezi                | [Home Page](https://github.com/hagezi/dns-blocklists)           | All rights reserved                                                             | ads             |
 | GoodbyeAds             | jerryn70              | [Home Page](https://github.com/jerryn70/GoodbyeAds)             | [MIT](https://github.com/jerryn70/GoodbyeAds/blob/master/LICENSE)               | ads             |
 | AdGuard DNS filter     | Adguard Team          | [Home Page](https://github.com/AdguardTeam/AdGuardSDNSFilter)   | [GPL-3.0](https://github.com/AdguardTeam/AdGuardSDNSFilter/blob/master/LICENSE) | ads             |

@@ -542,7 +542,7 @@
 
 1. مشارکت در سورس های مورد استفاده این مخزن  
    دامنه ای میشناسید که باید بایپس شود؟ به اینجا گزارش بدهید [Iran Hosted Domains](https://github.com/bootmortis/iran-hosted-domains)  
-   دامنه تبلیغاتی ایرانی میشناسید که باید مسدود شود؟ به اینجا گزارش بدهید [PersianBlocker](https://github.com/MasterKia/PersianBlocker)  
+   دامنه تبلیغاتی ایرانی میشناسید که باید مسدود شود؟ به اینجا گزارش بدهید [PersianBlocker](https://github.com/PersianBlocker/PersianBlocker)
    دامنه ای میشناسید که... خیلی خوب فکر کنم متوجه منظورم شدید!
 2. مستقیما در این مخزن مشارکت داشته باشید  
    مشکلات را گزارش کنید، سورس های جدید پیشنهاد بدهید، و یا هر گونه ایده که به بهتر شدن این مخزن کمک میکند را با ما به اشتراک بگذارید.
@@ -585,7 +585,7 @@
 | Source                 | Maintainer            | Home Page                                                       | License                                                                         | Category        |
 | ---------------------- | --------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------- |
 | Iran Hosted Domains    | bootmortis            | [FDeghy fork](https://github.com/FDeghy/iran-hosted-domains)  | [MIT](https://github.com/bootmortis/iran-hosted-domains/blob/main/LICENSE)      | ir              |
-| PersianBlocker         | MasterKia             | [Home Page](https://github.com/MasterKia/PersianBlocker)        | [AGPL-3.0](https://github.com/MasterKia/PersianBlocker/blob/main/LICENSE)       | ads             |
+| PersianBlocker         | MasterKia             | [Home Page](https://github.com/PersianBlocker/PersianBlocker)      | [AGPL-3.0](https://github.com/PersianBlocker/PersianBlocker/blob/main/LICENSE)       | ads             |
 | DNS Blocklists         | Hagezi                | [Home Page](https://github.com/hagezi/dns-blocklists)           | All rights reserved                                                             | ads             |
 | GoodbyeAds             | jerryn70              | [Home Page](https://github.com/jerryn70/GoodbyeAds)             | [MIT](https://github.com/jerryn70/GoodbyeAds/blob/master/LICENSE)               | ads             |
 | AdGuard DNS filter     | Adguard Team          | [Home Page](https://github.com/AdguardTeam/AdGuardSDNSFilter)   | [GPL-3.0](https://github.com/AdguardTeam/AdGuardSDNSFilter/blob/master/LICENSE) | ads             |
