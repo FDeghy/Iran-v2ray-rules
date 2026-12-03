@@ -1,14 +1,14 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/logo-white.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/logo-dark.png">
-  <img alt="a logo for iran v2ray rules in both dark and light mode" src="assets/logo-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo-black.png">
+  <img alt="a logo for iran v2ray rules in both dark and light mode" src="assets/logo-black.png">
 </picture>
 
 <p align="center">
-<img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/Chocolate4U/Iran-v2ray-rules/release.yml?event=schedule&style=for-the-badge&logo=github&cacheSeconds=3600">
-<img alt="GitHub release" src="https://img.shields.io/github/v/release/Chocolate4U/Iran-v2ray-rules?style=for-the-badge&cacheSeconds=3600">
-<img alt="GitHub Release Date" src="https://img.shields.io/github/release-date/Chocolate4U/Iran-v2ray-rules?display_date=published_at&style=for-the-badge&cacheSeconds=3600">
-<img alt="GitHub" src="https://img.shields.io/github/license/Chocolate4U/Iran-v2ray-rules?style=for-the-badge&color=blue&cacheSeconds=3600">
+<img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/FDeghy/Iran-v2ray-rules/release.yml?event=schedule&style=for-the-badge&logo=github&cacheSeconds=3600">
+<img alt="GitHub release" src="https://img.shields.io/github/v/release/FDeghy/Iran-v2ray-rules?style=for-the-badge&cacheSeconds=3600">
+<img alt="GitHub Release Date" src="https://img.shields.io/github/release-date/FDeghy/Iran-v2ray-rules?display_date=published_at&style=for-the-badge&cacheSeconds=3600">
+<img alt="GitHub" src="https://img.shields.io/github/license/FDeghy/Iran-v2ray-rules?style=for-the-badge&color=blue&cacheSeconds=3600">
 </p>
 
 # :writing_hand: معرفی
@@ -24,7 +24,7 @@
 
 ### geoip.dat
 
-[https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geoip.dat](https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geoip.dat)
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geoip.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geoip.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -35,7 +35,7 @@
 
 ### geosite.dat
 
-[https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geosite.dat](https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geosite.dat)
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -46,7 +46,7 @@
 
 ### geoip-lite.dat
 
-[https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geoip-lite.dat](https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geoip-lite.dat)
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geoip-lite.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geoip-lite.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -57,7 +57,7 @@
 
 ### geosite-lite.dat
 
-[https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geosite-lite.dat](https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geosite-lite.dat)
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite-lite.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite-lite.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -68,7 +68,7 @@
 
 ### security-ip.dat
 
-[https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/security-ip.dat](https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/security-ip.dat)
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/security-ip.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/security-ip.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -79,7 +79,7 @@
 
 ### security.dat
 
-[https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/security.dat](https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/security.dat)
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/security.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/security.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -90,7 +90,7 @@
 
 ### cdn-ip.dat
 
-[https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/cdn-ip.dat](https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/cdn-ip.dat)
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/cdn-ip.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/cdn-ip.dat)
 
 ---
 
@@ -98,7 +98,7 @@
 
 ### geoip.dat
 
-[https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geoip.dat](https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geoip.dat)
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geoip.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geoip.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -109,7 +109,7 @@
 
 ### geosite.dat
 
-[https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geosite.dat](https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geosite.dat)
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -120,7 +120,7 @@
 
 ### geoip-lite.dat
 
-[https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geoip-lite.dat](https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geoip-lite.dat)
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geoip-lite.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geoip-lite.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -131,7 +131,7 @@
 
 ### geosite-lite.dat
 
-[https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geosite-lite.dat](https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geosite-lite.dat)
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite-lite.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite-lite.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -142,7 +142,7 @@
 
 ### security-ip.dat
 
-[https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/security-ip.dat](https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/security-ip.dat)
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/security-ip.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/security-ip.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -153,7 +153,7 @@
 
 ### security.dat
 
-[https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/security.dat](https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/security.dat)
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/security.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/security.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -164,15 +164,22 @@
 
 ### cdn-ip.dat
 
-[https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/cdn-ip.dat](https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/cdn-ip.dat)
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/cdn-ip.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/cdn-ip.dat)
 
 ---
 
 ## سایر فرمت‌ها
 
-علاوه بر باندل‌های `.dat`/`.mmdb` بالا، هر دسته‌بندی به صورت جداگانه در [شاخه release](https://github.com/Chocolate4U/Iran-v2ray-rules/tree/release) با این فرمت‌ها نیز منتشر می‌شود: متن ساده (`/`)، sing-box SRS (`/srs`)، mihomo MRS (`/mrs`)، Clash RuleSet (`/clash/ipcidr`, `/clash/classical`)، Surge RuleSet (`/surge`) و کانفیگ‌های nginx `allow`/`deny` (`/nginx/allow`, `/nginx/deny`).
+فایل‌های جداگانهٔ قواعد هم در [شاخهٔ release](https://github.com/FDeghy/Iran-v2ray-rules/tree/release) منتشر می‌شوند.
+
+- قواعد GeoIP به‌صورت متن ساده در `text/`، قالب SRS در `srs/`، قالب MRS در `mrs/` و قالب‌های دیگر در پوشه‌های `clash/`، `surge/` و `nginx/` در دسترس‌اند.
+- قواعد GeoSite این پروژه به‌صورت متن در ریشهٔ شاخه و با نام‌های `srs/geosite-<category>.srs` و `mrs/geosite-<category>.mrs` منتشر می‌شوند. در sing-box از `format: binary` و در Mihomo از `behavior: domain` و `format: mrs` استفاده کنید.
 
 # :computer: نحوه استفاده
+
+## v2rayN با sing-box
+
+برای sing-box نسخهٔ ۱.۱۲ یا جدیدتر، از [تنظیمات DNS](v2rayN/sing_box.json) استفاده کنید. فایل [singbox_rule_sets.json](v2rayN/singbox_rule_sets.json) را دانلود کنید و در هر پروفایل مسیریابی که از این تنظیمات DNS استفاده می‌کند، آن را به‌عنوان فایل محلی rule-set سفارشی sing-box انتخاب کنید. این فایل قواعد ایران و مسدودسازی تبلیغات را از انتشار همین پروژه می‌گیرد.
 
 <h2 dir="rtl">هسته v2ray/xray</h2>
 
@@ -226,7 +233,7 @@
         "geoip:private"
       ],
       "type": "field"
-    },
+    }
   ]
 }
 ```

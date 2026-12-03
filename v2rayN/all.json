@@ -1,6 +1,6 @@
 [
   {
-    "outboundtag": "block",
+    "outboundTag": "block",
     "port": "443",
     "network": "udp",
     "enabled": true,

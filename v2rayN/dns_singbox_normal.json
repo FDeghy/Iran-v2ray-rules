@@ -2,19 +2,14 @@
   "servers": [
     {
       "tag": "remote",
-      "address": "1.1.1.1",
-      "strategy": "prefer_ipv4",
+      "type": "udp",
+      "server": "1.1.1.1",
       "detour": "proxy"
     },
     {
       "tag": "local",
-      "address": "8.8.8.8",
-      "strategy": "prefer_ipv4",
-      "detour": "direct"
-    },
-    {
-      "tag": "block",
-      "address": "rcode://success"
+      "type": "udp",
+      "server": "8.8.8.8"
     }
   ],
   "rules": [
@@ -22,17 +17,17 @@
       "rule_set": [
         "geosite-category-ads-all"
       ],
-      "server": "block"
+      "action": "predefined",
+      "rcode": "NOERROR"
     },
     {
-      "domain_suffix": [
-        ".ir"
+      "rule_set": [
+        "geosite-ir"
       ],
-      "geosite": [
-        "ir"
-      ],
+      "action": "route",
       "server": "local"
     }
   ],
-  "final": "remote"
+  "final": "remote",
+  "strategy": "prefer_ipv4"
 }

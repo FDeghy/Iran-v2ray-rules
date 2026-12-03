@@ -2,6 +2,7 @@
 
 set -euo pipefail
 
+rules="$(dirname -- "${BASH_SOURCE[0]}")/rules.py"
 work_dir=$(mktemp -d domains/.ads.XXXXXXXX)
 trap 'rm -rf -- "$work_dir"' EXIT
 
@@ -39,25 +40,11 @@ normalize_domains() {
     download_list repos/AdguardTeam/AdGuardSDNSFilter/contents/Filters/exceptions.txt
 } > "$work_dir/exceptions.txt"
 
-normalize_domains '|*.-' "$work_dir/persian-blocker.txt" > "$work_dir/ads.txt"
+normalize_domains '|*.-' "$work_dir/persian-blocker.txt" > "$work_dir/persian-normalized.txt"
 normalize_domains '|*.-' "$work_dir/persian-blocker.txt" "$work_dir/additional.txt" > "$work_dir/combined.txt"
 normalize_domains '|@*.-' "$work_dir/exceptions.txt" > "$work_dir/allowlist.txt"
 
-LC_ALL=C comm -23 "$work_dir/combined.txt" "$work_dir/allowlist.txt" |
-    LC_ALL=C awk '
-        { domains[$0] = 1 }
-        END {
-            for (domain in domains) {
-                parent = domain
-                while (sub(/^[^.]+\./, "", parent)) {
-                    if (parent in domains)
-                        break
-                }
-                if (!(parent in domains))
-                    print domain
-            }
-        }
-    ' |
-    LC_ALL=C sort > "$work_dir/category-ads-all.txt"
+python "$rules" domains "$work_dir/persian-normalized.txt" --allowlist "$work_dir/allowlist.txt" > "$work_dir/ads.txt"
+python "$rules" domains "$work_dir/combined.txt" --allowlist "$work_dir/allowlist.txt" > "$work_dir/category-ads-all.txt"
 
 mv -- "$work_dir/ads.txt" "$work_dir/category-ads-all.txt" domains/

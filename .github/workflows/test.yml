@@ -1,0 +1,17 @@
+name: Test rule generation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test rules with offline fixtures
+        run: python -B -m unittest discover -s tests -v

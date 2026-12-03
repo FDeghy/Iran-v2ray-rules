@@ -1,0 +1,93 @@
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+BASH = os.environ.get("TEST_BASH", "bash")
+
+
+class RuleTests(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.work = Path(work.name)
+        (self.work / "domains").mkdir()
+        self.bin = self.work / "bin"
+        self.bin.mkdir()
+        self.env = {**os.environ, "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}"}
+
+    def stub(self, name, script):
+        path = self.bin / name
+        path.write_bytes(("#!/bin/bash\n" + script + "\n").encode())
+        path.chmod(0o755)
+
+    def run_script(self, name, *args, data=None):
+        return subprocess.run(
+            [BASH, "-c", 'export PATH="$PWD/bin:$PATH"; source "$0" "$@"',
+             (ROOT / "scripts" / name).as_posix(), *args],
+            cwd=self.work, env=self.env, input=data, capture_output=True, text=True,
+        )
+
+    def test_ir_download_failure_leaves_no_output(self):
+        self.stub("gh", "exit 1")
+        result = self.run_script("generate-ir-domains.sh")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(list((self.work / "domains").iterdir()), [])
+
+    def test_ir_lite_keeps_suffix_rules_with_only_ir_input(self):
+        self.stub("gh", "printf 'example.ir\\n' > domains.txt")
+        result = self.run_script("generate-ir-domains.sh")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            (self.work / "domains/ir-lite.txt").read_text().splitlines(),
+            ["ir", "xn--mgba3a4f16a"],
+        )
+        self.assertIn("example.ir", (self.work / "domains/ir.txt").read_text())
+
+    def test_malware_download_failure_leaves_no_output(self):
+        self.stub("gh", "exit 1")
+        for command in ["dos2unix", "idn2"]:
+            self.stub(command, "cat")
+        result = self.run_script("generate-malware-domains-ips.sh")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse((self.work / "domains/malware.txt").exists())
+
+    def test_cdn_uses_fallback_when_primary_addresses_are_invalid(self):
+        self.stub("curl", "printf '192.0.2.0/99\\n2001:::1\\n'")
+        self.stub("gh", "printf '203.0.113.0/24\\r\\n2001:db8::/32\\r\\n'")
+        result = self.run_script("generate-domestic-cdn-ips.sh")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            (self.work / "ir-cdn/derakcloud.txt").read_text().splitlines(),
+            ["203.0.113.0/24", "2001:db8::/32"],
+        )
+
+    def test_ads_exception_survives_parent_rule_pruning(self):
+        self.stub("idn2", "cat")
+        self.stub("gh", """
+case "$2" in
+    *PersianBlockerAds*) printf 'example.com\\nsafe.example.com\\nads.example.com\\n' ;;
+    *exclusions*) printf '@@||SAFE.EXAMPLE.COM^\\n' ;;
+esac
+""")
+        result = self.run_script("generate-ad-domains.sh")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for name in ["ads.txt", "category-ads-all.txt"]:
+            self.assertEqual(
+                (self.work / "domains" / name).read_text().splitlines(),
+                ["ads.example.com", "full:example.com"],
+            )
+
+    def test_geosite_export_preserves_exact_and_suffix_matching(self):
+        from scripts.export_geosite import read_domains
+
+        dataset = self.work / "sample.txt"
+        dataset.write_text("domain:example.ir\nfull:example.com\n", encoding="utf-8")
+        self.assertEqual(read_domains(dataset), (["example.com"], ["example.ir"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

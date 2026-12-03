@@ -1,0 +1,26 @@
+[
+  {
+    "type": "remote",
+    "tag": "geosite-ir",
+    "format": "binary",
+    "url": "https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/srs/geosite-ir.srs"
+  },
+  {
+    "type": "remote",
+    "tag": "geosite-category-ads-all",
+    "format": "binary",
+    "url": "https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/srs/geosite-category-ads-all.srs"
+  },
+  {
+    "type": "remote",
+    "tag": "geoip-ir",
+    "format": "binary",
+    "url": "https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/srs/ir.srs"
+  },
+  {
+    "type": "remote",
+    "tag": "geoip-private",
+    "format": "binary",
+    "url": "https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/srs/private.srs"
+  }
+]

@@ -1,14 +1,14 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/logo-white.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/logo-dark.png">
-  <img alt="a logo for iran v2ray rules in both dark and light mode" src="assets/logo-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo-black.png">
+  <img alt="a logo for iran v2ray rules in both dark and light mode" src="assets/logo-black.png">
 </picture>
 
 <p align="center">
-<img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/Chocolate4U/Iran-v2ray-rules/release.yml?event=schedule&style=for-the-badge&logo=github&cacheSeconds=3600">
-<img alt="GitHub release" src="https://img.shields.io/github/v/release/Chocolate4U/Iran-v2ray-rules?style=for-the-badge&cacheSeconds=3600">
-<img alt="GitHub Release Date" src="https://img.shields.io/github/release-date/Chocolate4U/Iran-v2ray-rules?display_date=published_at&style=for-the-badge&cacheSeconds=3600">
-<img alt="GitHub" src="https://img.shields.io/github/license/Chocolate4U/Iran-v2ray-rules?style=for-the-badge&color=blue&cacheSeconds=3600">
+<img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/FDeghy/Iran-v2ray-rules/release.yml?event=schedule&style=for-the-badge&logo=github&cacheSeconds=3600">
+<img alt="GitHub release" src="https://img.shields.io/github/v/release/FDeghy/Iran-v2ray-rules?style=for-the-badge&cacheSeconds=3600">
+<img alt="GitHub Release Date" src="https://img.shields.io/github/release-date/FDeghy/Iran-v2ray-rules?display_date=published_at&style=for-the-badge&cacheSeconds=3600">
+<img alt="GitHub" src="https://img.shields.io/github/license/FDeghy/Iran-v2ray-rules?style=for-the-badge&color=blue&cacheSeconds=3600">
 </p>
 
 [فارسی](README.fa.md)
@@ -26,7 +26,7 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ### geoip.dat
 
-[https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geoip.dat](https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geoip.dat)
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geoip.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geoip.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -37,7 +37,7 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ### geosite.dat
 
-[https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geosite.dat](https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geosite.dat)
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -48,7 +48,7 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ### geoip-lite.dat
 
-[https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geoip-lite.dat](https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geoip-lite.dat)
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geoip-lite.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geoip-lite.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -59,7 +59,7 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ### geosite-lite.dat
 
-[https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geosite-lite.dat](https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geosite-lite.dat)
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite-lite.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite-lite.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -70,7 +70,7 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ### security-ip.dat
 
-[https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/security-ip.dat](https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/security-ip.dat)
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/security-ip.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/security-ip.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -81,7 +81,7 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ### security.dat
 
-[https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/security.dat](https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/security.dat)
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/security.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/security.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -92,7 +92,7 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ### cdn-ip.dat
 
-[https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/cdn-ip.dat](https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/cdn-ip.dat)
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/cdn-ip.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/cdn-ip.dat)
 
 ---
 
@@ -100,7 +100,7 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ### geoip.dat
 
-[https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geoip.dat](https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geoip.dat)
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geoip.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geoip.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -111,7 +111,7 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ### geosite.dat
 
-[https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geosite.dat](https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geosite.dat)
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -122,7 +122,7 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ### geoip-lite.dat
 
-[https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geoip-lite.dat](https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geoip-lite.dat)
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geoip-lite.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geoip-lite.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -133,7 +133,7 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ### geosite-lite.dat
 
-[https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geosite-lite.dat](https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/geosite-lite.dat)
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite-lite.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite-lite.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -144,7 +144,7 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ### security-ip.dat
 
-[https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/security-ip.dat](https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/security-ip.dat)
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/security-ip.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/security-ip.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -155,7 +155,7 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ### security.dat
 
-[https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/security.dat](https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/security.dat)
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/security.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/security.dat)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -166,15 +166,22 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ### cdn-ip.dat
 
-[https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/cdn-ip.dat](https://cdn.jsdelivr.net/gh/chocolate4u/Iran-v2ray-rules@release/cdn-ip.dat)
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/cdn-ip.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/cdn-ip.dat)
 
 ---
 
 ## Other formats
 
-Besides the `.dat`/`.mmdb` bundles above, every category is also published per-file under the [release branch](https://github.com/Chocolate4U/Iran-v2ray-rules/tree/release) in these formats: plain text (`/`), sing-box SRS (`/srs`), mihomo MRS (`/mrs`), Clash RuleSet (`/clash/ipcidr`, `/clash/classical`), Surge RuleSet (`/surge`), and nginx `allow`/`deny` configs (`/nginx/allow`, `/nginx/deny`).
+The [release branch](https://github.com/FDeghy/Iran-v2ray-rules/tree/release) also contains individual rule sets.
+
+- GeoIP rules are available as plain text in `text/`, sing-box SRS in `srs/`, Mihomo MRS in `mrs/`, and in the `clash/`, `surge/`, and `nginx/` directories.
+- This project's GeoSite rules are available as top-level text files and as `srs/geosite-<category>.srs` and `mrs/geosite-<category>.mrs`. Use `format: binary` in a sing-box rule set, or `behavior: domain` and `format: mrs` in a Mihomo rule provider.
 
 # :computer: Usage
+
+## v2rayN with sing-box
+
+Use the [DNS settings](v2rayN/sing_box.json) with sing-box 1.12 or later. Download [singbox_rule_sets.json](v2rayN/singbox_rule_sets.json) and select the local file as the custom sing-box rule set in each routing profile that uses these DNS settings. The file maps the Iran and ad-blocking rules to this project's own downloads.
 
 ## v2ray/xray core
 
@@ -228,7 +235,7 @@ Add the following to your v2ray/xray client configuration:
         "geoip:private"
       ],
       "type": "field"
-    },
+    }
   ]
 }
 ```

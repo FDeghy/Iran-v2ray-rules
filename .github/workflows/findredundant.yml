@@ -15,6 +15,9 @@ permissions:
 jobs:
   check-domains:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
 
@@ -27,11 +30,11 @@ jobs:
           sudo apt-get install csvkit
 
       - name: Get Check-Domains script
-        run: curl --connect-timeout 15 -fsSLO https://raw.githubusercontent.com/Chocolate4U/Domain-Health-Checker/main/Check-Domains.ps1
+        run: curl --connect-timeout 15 -fsSLO https://raw.githubusercontent.com/Chocolate4U/Domain-Health-Checker/5fd8f946be005e3918970f2ad4877509ccfaf568/Check-Domains.ps1
 
       - name: Get domains
         run: |
-          curl --connect-timeout 15 -fsSL https://github.com/FDeghy/iran-hosted-domains/releases/latest/download/domains.txt | grep -Ev ".+\.ir$" | sort -u > domains.txt
+          curl --connect-timeout 15 -fsSL https://github.com/FDeghy/iran-hosted-domains/releases/latest/download/domains.txt | sed -e 's/\r$//' -e '/^[[:space:]]*$/d' -e '/.\+\.ir$/Id' | LC_ALL=C sort -u > domains.txt
           [[ -s domains.txt ]] || { echo "::error::downloaded domains.txt is empty, aborting"; exit 1; }
 
       - name: Check Domains with Cloudflare
@@ -50,9 +53,9 @@ jobs:
 
       - name: Generate final result
         run: |
-          csvgrep -c 2 -m "DEAD" ./Cloudflare/Results-DOH.csv | awk -F"," '{print $1}' | sed '1d' | sort -u > redundant-cloudflare.txt
-          csvgrep -c 2 -m "DEAD" ./Google/Results-DOH.csv | awk -F"," '{print $1}' | sed '1d' | sort -u > redundant-google.txt
-          comm -12 redundant-cloudflare.txt redundant-google.txt > redundant-domains.txt
+          csvgrep -c 2 -m "DEAD" ./Cloudflare/Results-DOH.csv | awk -F"," '{print $1}' | sed '1d' | LC_ALL=C sort -u > redundant-cloudflare.txt
+          csvgrep -c 2 -m "DEAD" ./Google/Results-DOH.csv | awk -F"," '{print $1}' | sed '1d' | LC_ALL=C sort -u > redundant-google.txt
+          LC_ALL=C comm -12 redundant-cloudflare.txt redundant-google.txt > redundant-domains.txt
 
       - name: Push result to redundant branch
         run: |

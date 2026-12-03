@@ -2,6 +2,8 @@
 
 set -euo pipefail
 
+rules="$(dirname -- "${BASH_SOURCE[0]}")/rules.py"
+
 work_dir=$(mktemp -d domains/.sanctioned.XXXXXXXX)
 trap 'rm -rf -- "$work_dir"' EXIT
 
@@ -22,20 +24,9 @@ sed -e 's/^\(|\|\*\|\.\|\-\|0\.0\.0\.0\|127\.0\.0\.1\)*//g' \
     LC_ALL=C awk '
         { sub(/\r$/, "") }
         /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]*[a-z0-9])?$/ {
-            domains[$0]
+            print
         }
-        END {
-            for (domain in domains) {
-                parent = domain
-                while (sub(/^[^.]+\./, "", parent)) {
-                    if (parent in domains)
-                        break
-                }
-                if (!(parent in domains))
-                    print domain
-            }
-        }
-    ' |
-    LC_ALL=C sort > "$work_dir/sanctioned.txt"
+    ' > "$work_dir/normalized.txt"
 
+python "$rules" domains "$work_dir/normalized.txt" > "$work_dir/sanctioned.txt"
 mv -- "$work_dir/sanctioned.txt" domains/sanctioned.txt
