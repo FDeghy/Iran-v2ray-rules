@@ -178,12 +178,11 @@ jobs:
           ./mmdbverify -file release/Services.mmdb
           ./mmdbverify -file release/CDN.mmdb
 
-      - name: Generate geosite.dat, geosite-lite.dat and security.dat files
+      - name: Generate GeoSite bundles
         run: |
           tar -xvzf geosite.tar.gz
 
           cp ./domains/ir.txt ./v2ray-geosite/data/ir
-          cp ./domains/ir-domains.txt ./v2ray-geosite/data/ir-domains
           cp ./domains/ir-lite.txt ./v2ray-geosite/data/category-ir
           cp ./domains/ads.txt ./v2ray-geosite/data/ads
           cp ./domains/category-ads-all.txt ./v2ray-geosite/data/category-ads-all
@@ -194,7 +193,14 @@ jobs:
           cp ./domains/nsfw.txt ./v2ray-geosite/data/nsfw
           cp ./domains/sanctioned.txt ./v2ray-geosite/data/sanctioned
 
-          ./geosite --datapath=./v2ray-geosite/data --outputdir=./release --outputname=geosite.dat --exportlists=ir,ir-domains,category-ir,ads,category-ads-all,malware,phishing,cryptominers,social,nsfw,sanctioned
+          ./geosite --datapath=./v2ray-geosite/data --outputdir=./release --outputname=geosite.dat --exportlists=ir,category-ir,ads,category-ads-all,malware,phishing,cryptominers,social,nsfw,sanctioned
+
+          mkdir datair
+          cp ./domains/ir.txt datair/ir
+          cp ./domains/ir-lite.txt datair/category-ir
+          cp ./domains/ir-domains.txt datair/ir-domains
+          cp ./domains/sanctioned.txt datair/sanctioned
+          ./geosite --datapath=datair --outputdir=./release --outputname=geosite-ir.dat --exportlists=ir-domains
 
           mkdir datalite
           cp ./domains/ir.txt datalite/ir
@@ -221,7 +227,7 @@ jobs:
         run: |
           for file in geoip.dat geoip-lite.dat security-ip.dat geoip-services.dat cdn-ip.dat \
             Country.mmdb Country-lite.mmdb Security-ip.mmdb Services.mmdb CDN.mmdb \
-            geosite.dat geosite-lite.dat security.dat; do
+            geosite.dat geosite-ir.dat geosite-lite.dat security.dat; do
             test -s "$file"
             sha256sum "$file" > "$file.sha256sum"
           done

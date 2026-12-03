@@ -66,6 +66,12 @@
 
 ---
 
+### geosite-ir.dat
+
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite-ir.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite-ir.dat)
+
+---
+
 ### security-ip.dat
 
 [https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/security-ip.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/security-ip.dat)
@@ -137,6 +143,12 @@
   <summary><strong>QR Code</strong></summary>
   <img alt="QrCode for downloading geosite-lite.dat file from jsdelivr" src="assets/geosite-lite-jsdelivr.png" width="200" height="200">
 </details>
+
+---
+
+### geosite-ir.dat
+
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite-ir.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite-ir.dat)
 
 ---
 
@@ -475,9 +487,6 @@
 <li><code>geosite:ir</code></li>
   <p align="right">از <code>ir.txt</code> ساخته می‌شود و همهٔ دامنه‌های فهرست Iran Hosted Domains، از جمله ورودی‌های جداگانهٔ <code>.ir</code> و <code>.ایران</code>، را حفظ می‌کند. قواعد تطبیق پسوند برای همهٔ دامنه‌های <code>.ir</code> و <code>.ایران</code> نیز اضافه می‌شوند.</p>
 
-<li><code>geosite:ir-domains</code></li>
-  <p align="right">هر دامنهٔ فهرست Iran Hosted Domains، از جمله دامنه‌های جداگانهٔ <code>.ir</code> و <code>.ایران</code>، با تطبیق دقیق وارد می‌شود. قواعد کلی این دو پسوند حذف شده‌اند. زیردامنه فقط در صورتی تطبیق می‌خورد که خودش در فهرست باشد. این دسته با نام‌های <code>ir-domains.txt</code>، <code>srs/geosite-ir-domains.srs</code> و <code>mrs/geosite-ir-domains.mrs</code> هم منتشر می‌شود.</p>
-
 <li><code>geosite:category-ir</code></li>
   <p align="right">از <code>ir-lite.txt</code> ساخته می‌شود. ورودی‌های فهرست منبع که به <code>.ir</code> ختم می‌شوند فیلتر می‌شوند و قواعد تطبیق پسوند برای همهٔ دامنه‌های <code>.ir</code> و <code>.ایران</code> اضافه می‌شوند.</p>
 
@@ -506,6 +515,17 @@
 <li><code>geosite:sanctioned</code></li>
   <p align="right">دربر گیرنده لیستی از وبسایت هایی که ایران را تحریم کرده اند.</p>
 </ul>
+</details>
+
+<details dir="rtl">
+  <summary><strong>دسته‌های موجود در <code>geosite-ir.dat</code></strong></summary>
+
+- `ir` و `category-ir` همان قواعد ایران در دسته‌های متناظر `geosite.dat` هستند.
+- `ir-domains` هر دامنهٔ فهرست Iran Hosted Domains، از جمله دامنه‌های جداگانهٔ `.ir` و `.ایران`، را دقیقاً تطبیق می‌دهد. قواعد کلی این دو پسوند حذف شده‌اند و زیردامنه فقط وقتی تطبیق می‌خورد که خودش در فهرست باشد. این دسته با نام‌های `ir-domains.txt`، `srs/geosite-ir-domains.srs` و `mrs/geosite-ir-domains.mrs` هم منتشر می‌شود.
+- `sanctioned` شامل وب‌سایت‌هایی است که دسترسی از ایران را محدود می‌کنند.
+
+این فایل را در پوشهٔ فایل‌های دادهٔ هسته، کنار `geosite.dat` بگذارید. در قواعد دامنهٔ V2Ray یا Xray، از `ext:geosite-ir.dat:ir-domains` استفاده کنید.
+
 </details>
 
 <details dir="rtl">
@@ -544,7 +564,7 @@
 # :information_desk_person: این ها چطوری ساخته شدن؟
 
 فایل های `geoip.dat`,`geoip-lite.dat` و `Country.mmdb`,`Country-lite.mmdb` با استفاده از سورس کد موجود در مخزن [geoip](https://github.com/Loyalsoldier/geoip) ساخته شده اند. لطفا برای نحوه تولید فایل های مسیریابی به مخزن گفته شده مراجعه کنید.  
-فایل های `geosite.dat`,`geosite-lite.dat` با استفاده از سورس کد موجود در مخزن [Domain list community](https://github.com/v2fly/domain-list-community) ساخته شده اند. لطفا برای نحوه تولید فایل های مسیریابی به مخزن گفته شده مراجعه کنید.
+فایل‌های `geosite.dat`، `geosite-ir.dat` و `geosite-lite.dat` با استفاده از کد مخزن [Domain list community](https://github.com/v2fly/domain-list-community) ساخته می‌شوند. راهنمای ساخت فایل‌های مسیریابی در همان مخزن در دسترس است.
 
 # :handshake: مشارکت
 

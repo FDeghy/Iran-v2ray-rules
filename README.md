@@ -68,6 +68,12 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 ---
 
+### geosite-ir.dat
+
+[https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite-ir.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite-ir.dat)
+
+---
+
 ### security-ip.dat
 
 [https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/security-ip.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/security-ip.dat)
@@ -139,6 +145,12 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
   <summary><strong>QR Code</strong></summary>
   <img alt="QrCode for downloading geosite-lite.dat file from jsdelivr" src="assets/geosite-lite-jsdelivr.png" width="200" height="200">
 </details>
+
+---
+
+### geosite-ir.dat
+
+[https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite-ir.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite-ir.dat)
 
 ---
 
@@ -499,8 +511,6 @@ Same as `cdn-ip.dat` but in Maxmind's MMDB format.
 - `geosite:ir`  
   Built from `ir.txt`, which keeps every domain from Iran Hosted Domains, including individual `.ir` and `.ایران` entries. It also includes suffix rules for all `.ir` and `.ایران` domains.
 
-- `geosite:ir-domains` matches each hostname listed by Iran Hosted Domains exactly, including individual `.ir` and `.ایران` hostnames. The list excludes the catch-all rules for these two TLDs. A subdomain matches only if it is listed separately. Also published as `ir-domains.txt`, `srs/geosite-ir-domains.srs`, and `mrs/geosite-ir-domains.mrs`.
-
 - `geosite:category-ir`  
   Built from `ir-lite.txt`, which filters out source entries ending in `.ir` and includes suffix rules for all `.ir` and `.ایران` domains.
 
@@ -527,6 +537,17 @@ Same as `cdn-ip.dat` but in Maxmind's MMDB format.
 
 - `geosite:sanctioned`
   Contains a list of websites that sanctioned Iran.
+
+</details>
+
+<details>
+  <summary><strong>Categories in <code>geosite-ir.dat</code></strong></summary>
+
+- `ir` and `category-ir` contain the same Iran rules as the corresponding categories in `geosite.dat`.
+- `ir-domains` matches each hostname listed by Iran Hosted Domains exactly, including individual `.ir` and `.ایران` hostnames. It excludes the catch-all rules for both TLDs. A subdomain matches only if it is listed separately. Also published as `ir-domains.txt`, `srs/geosite-ir-domains.srs`, and `mrs/geosite-ir-domains.mrs`.
+- `sanctioned` contains websites that restrict access from Iran.
+
+Place the bundle alongside `geosite.dat` in the core's asset directory. Use `ext:geosite-ir.dat:ir-domains` in a v2ray or Xray domain rule.
 
 </details>
 
@@ -565,7 +586,7 @@ Same as `cdn-ip.dat` but in Maxmind's MMDB format.
 
 `geoip.dat`,`geoip-lite.dat` and `Country.mmdb`,`Country-lite.mmdb` are generated using source code from [geoip](https://github.com/Loyalsoldier/geoip) repository by [Loyalsoldier](https://github.com/Loyalsoldier). Please refer to the mentioned repository for instructions on how to make custom `geoip` files.
 
-`geosite.dat`,`geosite-lite.dat` is generated using source code from [Domain list community](https://github.com/v2fly/domain-list-community). Please refer to the mentioned repository for instructions on how to make custom `geosite` files.
+`geosite.dat`, `geosite-ir.dat`, and `geosite-lite.dat` are generated using source code from [Domain list community](https://github.com/v2fly/domain-list-community). Please refer to the mentioned repository for instructions on how to make custom `geosite` files.
 
 # :handshake: Contribution
 
