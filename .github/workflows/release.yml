@@ -61,13 +61,10 @@ jobs:
 
       - name: Download and verify build tools
         run: |
-          gh release download 202611291116 -p '*.tar.gz' --repo FDeghy/geo-tools
+          gh release download -p "*.tar.gz" --repo FDeghy/geo-tools
           gh release download v1.14.7 -p 'sing-box-1.14.7-linux-amd64.tar.gz' --repo SagerNet/sing-box
           gh release download v1.19.34 -p 'mihomo-linux-amd64-compatible-v1.19.34.gz' --repo MetaCubeX/mihomo
           sha256sum --check <<'CHECKSUMS'
-          f0d2a5fa2f0929e34f5c0e58f53a30e438a15c5b7c4f44f4e66550a931b57ece  geoip.tar.gz
-          1bd041593e27ddb2f92cadb0175dd50014761b793528e06f248a9bb7c86a65d4  geosite.tar.gz
-          76d7d99633d678af43b98180fefa546114a322e42fcdb20fa729cf6a5275fa79  mmdbverify.tar.gz
           f75e976ec0159c7d4734708d66247303a3f5c923614aa37c5764bfd82e57b97a  sing-box-1.14.7-linux-amd64.tar.gz
           2763f5b414527f7baf6dc57e3f82f3ab561eedf34bfd7c2f2cde1f7e592efe06  mihomo-linux-amd64-compatible-v1.19.34.gz
           CHECKSUMS
@@ -186,6 +183,7 @@ jobs:
           tar -xvzf geosite.tar.gz
 
           cp ./domains/ir.txt ./v2ray-geosite/data/ir
+          cp ./domains/ir-domains.txt ./v2ray-geosite/data/ir-domains
           cp ./domains/ir-lite.txt ./v2ray-geosite/data/category-ir
           cp ./domains/ads.txt ./v2ray-geosite/data/ads
           cp ./domains/category-ads-all.txt ./v2ray-geosite/data/category-ads-all
@@ -196,7 +194,7 @@ jobs:
           cp ./domains/nsfw.txt ./v2ray-geosite/data/nsfw
           cp ./domains/sanctioned.txt ./v2ray-geosite/data/sanctioned
 
-          ./geosite --datapath=./v2ray-geosite/data --outputdir=./release --outputname=geosite.dat --exportlists=ir,category-ir,ads,category-ads-all,malware,phishing,cryptominers,social,nsfw,sanctioned
+          ./geosite --datapath=./v2ray-geosite/data --outputdir=./release --outputname=geosite.dat --exportlists=ir,ir-domains,category-ir,ads,category-ads-all,malware,phishing,cryptominers,social,nsfw,sanctioned
 
           mkdir datalite
           cp ./domains/ir.txt datalite/ir
@@ -215,7 +213,7 @@ jobs:
       - name: Export GeoSite rule sets
         run: |
           python scripts/export_geosite.py release ./sing-box ./mihomo \
-            ir category-ir ads category-ads-all malware phishing cryptominers social nsfw sanctioned \
+            ir ir-domains category-ir ads category-ads-all malware phishing cryptominers social nsfw sanctioned \
             | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Verify release files and write checksums

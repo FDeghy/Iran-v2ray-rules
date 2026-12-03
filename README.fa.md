@@ -475,6 +475,9 @@
 <li><code>geosite:ir</code></li>
   <p align="right">از <code>ir.txt</code> ساخته می‌شود و همهٔ دامنه‌های فهرست Iran Hosted Domains، از جمله ورودی‌های جداگانهٔ <code>.ir</code> و <code>.ایران</code>، را حفظ می‌کند. قواعد تطبیق پسوند برای همهٔ دامنه‌های <code>.ir</code> و <code>.ایران</code> نیز اضافه می‌شوند.</p>
 
+<li><code>geosite:ir-domains</code></li>
+  <p align="right">هر دامنهٔ فهرست Iran Hosted Domains، از جمله دامنه‌های جداگانهٔ <code>.ir</code> و <code>.ایران</code>، با تطبیق دقیق وارد می‌شود. قواعد کلی این دو پسوند حذف شده‌اند. زیردامنه فقط در صورتی تطبیق می‌خورد که خودش در فهرست باشد. این دسته با نام‌های <code>ir-domains.txt</code>، <code>srs/geosite-ir-domains.srs</code> و <code>mrs/geosite-ir-domains.mrs</code> هم منتشر می‌شود.</p>
+
 <li><code>geosite:category-ir</code></li>
   <p align="right">از <code>ir-lite.txt</code> ساخته می‌شود. ورودی‌های فهرست منبع که به <code>.ir</code> ختم می‌شوند فیلتر می‌شوند و قواعد تطبیق پسوند برای همهٔ دامنه‌های <code>.ir</code> و <code>.ایران</code> اضافه می‌شوند.</p>
 

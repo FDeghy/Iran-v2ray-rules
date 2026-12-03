@@ -499,6 +499,8 @@ Same as `cdn-ip.dat` but in Maxmind's MMDB format.
 - `geosite:ir`  
   Built from `ir.txt`, which keeps every domain from Iran Hosted Domains, including individual `.ir` and `.ایران` entries. It also includes suffix rules for all `.ir` and `.ایران` domains.
 
+- `geosite:ir-domains` matches each hostname listed by Iran Hosted Domains exactly, including individual `.ir` and `.ایران` hostnames. The list excludes the catch-all rules for these two TLDs. A subdomain matches only if it is listed separately. Also published as `ir-domains.txt`, `srs/geosite-ir-domains.srs`, and `mrs/geosite-ir-domains.mrs`.
+
 - `geosite:category-ir`  
   Built from `ir-lite.txt`, which filters out source entries ending in `.ir` and includes suffix rules for all `.ir` and `.ایران` domains.
 

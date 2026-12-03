@@ -47,6 +47,20 @@ class RuleTests(unittest.TestCase):
         )
         self.assertIn("example.ir", (self.work / "domains/ir.txt").read_text())
 
+    def test_ir_domains_keeps_each_host_and_excludes_tld_rules(self):
+        self.stub("gh", "printf '%s\\r\\n' example.ir sub.example.ir example.com "
+                  "example.xn--mgba3a4f16a ir xn--mgba3a4f16a ایران > domains.txt")
+        result = self.run_script("generate-ir-domains.sh")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        path = self.work / "domains/ir-domains.txt"
+        self.assertTrue(path.is_file())
+        self.assertEqual(path.read_text().splitlines(), [
+            "full:example.com",
+            "full:example.ir",
+            "full:example.xn--mgba3a4f16a",
+            "full:sub.example.ir",
+        ])
+
     def test_malware_download_failure_leaves_no_output(self):
         self.stub("gh", "exit 1")
         for command in ["dos2unix", "idn2"]:
