@@ -81,19 +81,26 @@ class RuleTests(unittest.TestCase):
 
     def test_ads_exception_survives_parent_rule_pruning(self):
         self.stub("idn2", "cat")
+        self.stub("curl", "exit 1")
         self.stub("gh", """
 case "$2" in
-    *PersianBlockerAds*) printf 'example.com\\nsafe.example.com\\nads.example.com\\n' ;;
+    'repos/Loyalsoldier/v2ray-rules-dat/contents/reject-list.txt?ref=release')
+        printf 'loyal-ads.example\\nadtng.com\\nsub.adtng.com\\n' ;;
+    *PersianBlockerAds*) printf 'example.com\\nsafe.example.com\\nads.example.com\\nadtng.com\\n' ;;
     *exclusions*) printf '@@||SAFE.EXAMPLE.COM^\\n' ;;
+    *GoodbyeAds*) exit 1 ;;
 esac
 """)
         result = self.run_script("generate-ad-domains.sh")
         self.assertEqual(result.returncode, 0, result.stderr)
-        for name in ["ads.txt", "category-ads-all.txt"]:
-            self.assertEqual(
-                (self.work / "domains" / name).read_text().splitlines(),
-                ["ads.example.com", "full:example.com"],
-            )
+        self.assertEqual(
+            (self.work / "domains/ads.txt").read_text().splitlines(),
+            ["ads.example.com", "full:example.com"],
+        )
+        self.assertEqual(
+            (self.work / "domains/category-ads-all.txt").read_text().splitlines(),
+            ["ads.example.com", "full:example.com", "loyal-ads.example"],
+        )
 
     def test_geosite_export_preserves_exact_and_suffix_matching(self):
         from scripts.export_geosite import read_domains

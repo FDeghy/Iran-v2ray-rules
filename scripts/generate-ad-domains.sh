@@ -2,7 +2,8 @@
 
 set -euo pipefail
 
-rules="$(dirname -- "${BASH_SOURCE[0]}")/rules.py"
+script_dir="$(dirname -- "${BASH_SOURCE[0]}")"
+rules="$script_dir/rules.py"
 work_dir=$(mktemp -d domains/.ads.XXXXXXXX)
 trap 'rm -rf -- "$work_dir"' EXIT
 
@@ -31,13 +32,13 @@ normalize_domains() {
 
 {
     download_list repos/hagezi/dns-blocklists/contents/wildcard/light-onlydomains.txt
-    download_list repos/jerryn70/GoodbyeAds/contents/Extension/GoodbyeAds-Samsung-AdBlock.txt
-    download_list repos/jerryn70/GoodbyeAds/contents/Extension/GoodbyeAds-Xiaomi-Extension.txt
+    download_list 'repos/Loyalsoldier/v2ray-rules-dat/contents/reject-list.txt?ref=release'
 } > "$work_dir/additional.txt"
 
 {
     download_list repos/AdguardTeam/AdGuardSDNSFilter/contents/Filters/exclusions.txt
     download_list repos/AdguardTeam/AdGuardSDNSFilter/contents/Filters/exceptions.txt
+    cat -- "$script_dir/ads-exclusions.txt"
 } > "$work_dir/exceptions.txt"
 
 normalize_domains '|*.-' "$work_dir/persian-blocker.txt" > "$work_dir/persian-normalized.txt"
