@@ -28,6 +28,8 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 [https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geoip.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geoip.dat)
 
+[Gzip download (geoip.dat.gz)](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geoip.dat.gz)
+
 <details>
   <summary><strong>QR Code</strong></summary>
   <img alt="QrCode for downloading geoip.dat file from github" src="assets/geoip.png" width="200" height="200">
@@ -38,6 +40,8 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 ### geosite.dat
 
 [https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite.dat)
+
+[Gzip download (geosite.dat.gz)](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite.dat.gz)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -108,6 +112,8 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 
 [https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geoip.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geoip.dat)
 
+[Gzip download (geoip.dat.gz)](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geoip.dat.gz)
+
 <details>
   <summary><strong>QR Code</strong></summary>
   <img alt="QrCode for downloading geoip.dat file from jsdelivr" src="assets/geoip-jsdelivr.png" width="200" height="200">
@@ -118,6 +124,8 @@ This is an Enhanced and All-in-One set of geo-location routing files optimized f
 ### geosite.dat
 
 [https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite.dat)
+
+[Gzip download (geosite.dat.gz)](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite.dat.gz)
 
 <details>
   <summary><strong>QR Code</strong></summary>

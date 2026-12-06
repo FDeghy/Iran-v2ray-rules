@@ -225,9 +225,11 @@ jobs:
       - name: Verify release files and write checksums
         working-directory: release
         run: |
+          gzip -6 -n -c geoip.dat > geoip.dat.gz
+          gzip -6 -n -c geosite.dat > geosite.dat.gz
           for file in geoip.dat geoip-lite.dat security-ip.dat geoip-services.dat cdn-ip.dat \
             Country.mmdb Country-lite.mmdb Security-ip.mmdb Services.mmdb CDN.mmdb \
-            geosite.dat geosite-ir.dat geosite-lite.dat security.dat; do
+            geosite.dat geosite-ir.dat geosite-lite.dat security.dat geoip.dat.gz geosite.dat.gz; do
             test -s "$file"
             sha256sum "$file" > "$file.sha256sum"
           done
@@ -260,7 +262,7 @@ jobs:
         run: |
           cd release || exit 1
           # Per-category rules refresh with jsDelivr's normal cache TTL.
-          for file in *.dat *.mmdb *.sha256sum; do
+          for file in *.dat *.dat.gz *.mmdb *.sha256sum; do
             [[ -e "$file" ]] || continue
             curl -s -o /dev/null -w "%{http_code} ${file}\n" "https://purge.jsdelivr.net/gh/${{ github.repository }}@release/${file}"
           done
@@ -275,6 +277,7 @@ jobs:
           prerelease: ${{ inputs.PRE_RELEASE }}
           files: |
             release/*.dat
+            release/*.dat.gz
             release/*.mmdb
             release/*.sha256sum
         env:

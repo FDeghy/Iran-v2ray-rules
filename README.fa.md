@@ -26,6 +26,8 @@
 
 [https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geoip.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geoip.dat)
 
+[دانلود نسخهٔ gzip (geoip.dat.gz)](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geoip.dat.gz)
+
 <details>
   <summary><strong>QR Code</strong></summary>
   <img alt="QrCode for downloading geoip.dat file from github" src="assets/geoip.png" width="200" height="200">
@@ -36,6 +38,8 @@
 ### geosite.dat
 
 [https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite.dat](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite.dat)
+
+[دانلود نسخهٔ gzip (geosite.dat.gz)](https://raw.githubusercontent.com/FDeghy/Iran-v2ray-rules/release/geosite.dat.gz)
 
 <details>
   <summary><strong>QR Code</strong></summary>
@@ -106,6 +110,8 @@
 
 [https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geoip.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geoip.dat)
 
+[دانلود نسخهٔ gzip (geoip.dat.gz)](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geoip.dat.gz)
+
 <details>
   <summary><strong>QR Code</strong></summary>
   <img alt="QrCode for downloading geoip.dat file from jsdelivr" src="assets/geoip-jsdelivr.png" width="200" height="200">
@@ -116,6 +122,8 @@
 ### geosite.dat
 
 [https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite.dat](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite.dat)
+
+[دانلود نسخهٔ gzip (geosite.dat.gz)](https://cdn.jsdelivr.net/gh/FDeghy/Iran-v2ray-rules@release/geosite.dat.gz)
 
 <details>
   <summary><strong>QR Code</strong></summary>
