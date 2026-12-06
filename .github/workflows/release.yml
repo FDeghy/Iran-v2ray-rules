@@ -41,12 +41,6 @@ jobs:
           ref: ip2location
           path: ip2location
 
-      - name: Checkout ito.gov.ir-Mirror repository
-        uses: actions/checkout@v7
-        with:
-          repository: Chocolate4U/ito.gov.ir-Mirror
-          path: ito.gov.ir-Mirror
-
       - name: Checkout domain-list-community repository
         uses: actions/checkout@v7
         with:
@@ -90,7 +84,17 @@ jobs:
         run: mkdir domains release
 
       - name: Get messengers IP list
-        run: awk -F, '{print $2}' ./ito.gov.ir-Mirror/data/Messengers.csv | python scripts/rules.py ips > messengers-ip.txt
+        run: |
+          curl --connect-timeout 15 --max-time 60 -fsSL \
+            https://raw.githubusercontent.com/FDeghy/iran-hosted-domains/main/ito-messengers.csv \
+            -o ito-messengers.csv
+          python - <<'PY' | python scripts/rules.py ips > messengers-ip.txt
+          import csv
+
+          with open("ito-messengers.csv", encoding="utf-8-sig", newline="") as source:
+              for row in csv.DictReader(source):
+                  print(row["IPNetwork"])
+          PY
 
       - name: Get domestic CDNs IP list
         run: |
