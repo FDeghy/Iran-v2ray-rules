@@ -197,6 +197,17 @@
 
 # :computer: نحوه استفاده
 
+## AmneziaVPN
+
+فایل [amnezia-ir-ipv4.json](https://github.com/FDeghy/Iran-v2ray-rules/releases/latest/download/amnezia-ir-ipv4.json) را دانلود کنید. این فایل شامل بازه‌های IPv4 دستهٔ ایران در GeoIP همین پروژه است.
+
+1. اتصال VPN را قطع کنید و به **Settings → Split Tunneling → Site-based split tunneling** بروید.
+2. حالت **Directly** را انتخاب کنید تا مقصدهای داخل لیست مستقیماً مسیریابی شوند.
+3. از منوی **⋮ → Import** فایل JSON را انتخاب کنید. برای حفظ قوانین فعلی، **Add imported sites to existing ones** را بزنید. برای جایگزینی لیست، **Replace site list** را بزنید.
+4. Site-based split tunneling را فعال کنید و دوباره وصل شوید.
+
+ترافیک مقصدهای IPv4 داخل لیست از اتصال مستقیم عبور می‌کند. برای به‌روزرسانی بازه‌ها، نسخهٔ جدید فایل را دوباره import کنید. این قابلیت به اتصال سازگار نیاز دارد و در Amnezia Free در دسترس نیست. [راهنمای AmneziaVPN](https://docs.amnezia.org/documentation/instructions/vpn-split-tunneling/)
+
 ## v2rayN با sing-box
 
 برای sing-box نسخهٔ ۱.۱۲ یا جدیدتر، از [تنظیمات DNS](v2rayN/sing_box.json) استفاده کنید. فایل [singbox_rule_sets.json](v2rayN/singbox_rule_sets.json) را دانلود کنید و در هر پروفایل مسیریابی که از این تنظیمات DNS استفاده می‌کند، آن را به‌عنوان فایل محلی rule-set سفارشی sing-box انتخاب کنید. این فایل قواعد ایران و مسدودسازی تبلیغات را از انتشار همین پروژه می‌گیرد.

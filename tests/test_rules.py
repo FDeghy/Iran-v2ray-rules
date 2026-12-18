@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -108,6 +109,33 @@ esac
         dataset = self.work / "sample.txt"
         dataset.write_text("domain:example.ir\nfull:example.com\n", encoding="utf-8")
         self.assertEqual(read_domains(dataset), (["example.com"], ["example.ir"]))
+
+    def test_amnezia_export_uses_ipv4_cidrs_as_hostnames(self):
+        from scripts.export_amnezia import export
+
+        source = self.work / "ir.txt"
+        output = self.work / "amnezia-ir-ipv4.json"
+        source.write_text(
+            "192.0.2.128/25\n2001:db8::/32\n192.0.2.0/25\n192.0.2.1/32\n203.0.113.1\n",
+            encoding="utf-8",
+        )
+        export(source, output)
+
+        self.assertEqual(json.loads(output.read_text(encoding="utf-8")), [
+            {"hostname": "192.0.2.0/24", "ip": ""},
+            {"hostname": "203.0.113.1/32", "ip": ""},
+        ])
+
+    def test_amnezia_export_rejects_input_without_ipv4(self):
+        from scripts.export_amnezia import export
+
+        source = self.work / "ir.txt"
+        output = self.work / "amnezia-ir-ipv4.json"
+        source.write_text("2001:db8::/32\n", encoding="utf-8")
+
+        with self.assertRaisesRegex(ValueError, "no IPv4 networks"):
+            export(source, output)
+        self.assertFalse(output.exists())
 
 
 if __name__ == "__main__":

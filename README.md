@@ -199,6 +199,17 @@ The [release branch](https://github.com/FDeghy/Iran-v2ray-rules/tree/release) al
 
 # :computer: Usage
 
+## AmneziaVPN
+
+Download [amnezia-ir-ipv4.json](https://github.com/FDeghy/Iran-v2ray-rules/releases/latest/download/amnezia-ir-ipv4.json). It contains the IPv4 ranges from this project's GeoIP Iran category.
+
+1. Disconnect the VPN and open **Settings → Split Tunneling → Site-based split tunneling**.
+2. Select **Directly** (addresses from the list bypass the VPN).
+3. Open **⋮ → Import** and select the JSON file. Use **Add imported sites to existing ones** to keep your current rules, or **Replace site list** to replace them.
+4. Enable site-based split tunneling and reconnect.
+
+Matching IPv4 traffic uses your direct connection. Import the latest file again to update the ranges. Site-based split tunneling requires a supported connection and is unavailable on Amnezia Free. See the [AmneziaVPN split tunneling guide](https://docs.amnezia.org/documentation/instructions/vpn-split-tunneling/).
+
 ## v2rayN with sing-box
 
 Use the [DNS settings](v2rayN/sing_box.json) with sing-box 1.12 or later. Download [singbox_rule_sets.json](v2rayN/singbox_rule_sets.json) and select the local file as the custom sing-box rule set in each routing profile that uses these DNS settings. The file maps the Iran and ad-blocking rules to this project's own downloads.

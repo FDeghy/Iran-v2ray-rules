@@ -172,6 +172,7 @@ jobs:
           cp -fpPR output/clash release
           cp -fpPR output/surge release
           cp -fpPR output/nginx release
+          python scripts/export_amnezia.py release/text/ir.txt release/amnezia-ir-ipv4.json
 
       - name: Verify *.mmdb files
         run: |
@@ -233,7 +234,8 @@ jobs:
           gzip -6 -n -c geosite.dat > geosite.dat.gz
           for file in geoip.dat geoip-lite.dat security-ip.dat geoip-services.dat cdn-ip.dat \
             Country.mmdb Country-lite.mmdb Security-ip.mmdb Services.mmdb CDN.mmdb \
-            geosite.dat geosite-ir.dat geosite-lite.dat security.dat geoip.dat.gz geosite.dat.gz; do
+            geosite.dat geosite-ir.dat geosite-lite.dat security.dat geoip.dat.gz geosite.dat.gz \
+            amnezia-ir-ipv4.json; do
             test -s "$file"
             sha256sum "$file" > "$file.sha256sum"
           done
@@ -266,7 +268,7 @@ jobs:
         run: |
           cd release || exit 1
           # Per-category rules refresh with jsDelivr's normal cache TTL.
-          for file in *.dat *.dat.gz *.mmdb *.sha256sum; do
+          for file in *.dat *.dat.gz *.mmdb *.sha256sum amnezia-ir-ipv4.json; do
             [[ -e "$file" ]] || continue
             curl -s -o /dev/null -w "%{http_code} ${file}\n" "https://purge.jsdelivr.net/gh/${{ github.repository }}@release/${file}"
           done
@@ -284,6 +286,7 @@ jobs:
             release/*.dat.gz
             release/*.mmdb
             release/*.sha256sum
+            release/amnezia-ir-ipv4.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
