@@ -636,7 +636,7 @@
 | Source                 | Maintainer            | Home Page                                                       | License                                                                         | Category        |
 | ---------------------- | --------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------- |
 | Iran Hosted Domains    | bootmortis            | [FDeghy fork](https://github.com/FDeghy/iran-hosted-domains)  | [MIT](https://github.com/bootmortis/iran-hosted-domains/blob/main/LICENSE)      | ir              |
-| PersianBlocker         | MasterKia             | [Home Page](https://github.com/PersianBlocker/PersianBlocker)      | [AGPL-3.0](https://github.com/PersianBlocker/PersianBlocker/blob/main/LICENSE)       | ads             |
+| PersianBlocker         | waifucon             | [Home Page](https://github.com/PersianBlocker/PersianBlocker)      | [AGPL-3.0](https://github.com/PersianBlocker/PersianBlocker/blob/main/LICENSE)       | ads             |
 | DNS Blocklists         | Hagezi                | [Home Page](https://github.com/hagezi/dns-blocklists)           | All rights reserved                                                             | ads             |
 | V2Ray Rules Dat | Loyalsoldier | [Reject list](https://github.com/Loyalsoldier/v2ray-rules-dat/blob/release/reject-list.txt) | [GPL-3.0](https://github.com/Loyalsoldier/v2ray-rules-dat/blob/master/LICENSE) | category-ads-all |
 | AdGuard DNS filter     | Adguard Team          | [Home Page](https://github.com/AdguardTeam/AdGuardSDNSFilter)   | [GPL-3.0](https://github.com/AdguardTeam/AdGuardSDNSFilter/blob/master/LICENSE) | ads             |
