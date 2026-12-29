@@ -194,6 +194,7 @@
 
 - قواعد GeoIP به‌صورت متن ساده در `text/`، قالب SRS در `srs/`، قالب MRS در `mrs/` و قالب‌های دیگر در پوشه‌های `clash/`، `surge/` و `nginx/` در دسترس‌اند.
 - قواعد GeoSite این پروژه به‌صورت متن در ریشهٔ شاخه و با نام‌های `srs/geosite-<category>.srs` و `mrs/geosite-<category>.mrs` منتشر می‌شوند. در sing-box از `format: binary` و در Mihomo از `behavior: domain` و `format: mrs` استفاده کنید.
+  قالب‌های GeoSite DAT و SRS قواعد کلیدواژه را هم دارند. قالب MRS دامنه‌ای شامل تطبیق دقیق دامنه و پسوند است.
 
 # :computer: نحوه استفاده
 

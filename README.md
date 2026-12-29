@@ -196,6 +196,7 @@ The [release branch](https://github.com/FDeghy/Iran-v2ray-rules/tree/release) al
 
 - GeoIP rules are available as plain text in `text/`, sing-box SRS in `srs/`, Mihomo MRS in `mrs/`, and in the `clash/`, `surge/`, and `nginx/` directories.
 - This project's GeoSite rules are available as top-level text files and as `srs/geosite-<category>.srs` and `mrs/geosite-<category>.mrs`. Use `format: binary` in a sing-box rule set, or `behavior: domain` and `format: mrs` in a Mihomo rule provider.
+  GeoSite DAT and SRS include keyword rules. Domain MRS contains exact domains and suffixes.
 
 # :computer: Usage
 

@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,7 +87,7 @@ class RuleTests(unittest.TestCase):
         self.stub("gh", """
 case "$2" in
     'repos/Loyalsoldier/v2ray-rules-dat/contents/reject-list.txt?ref=release')
-        printf 'loyal-ads.example\\nadtng.com\\nsub.adtng.com\\n' ;;
+        printf 'loyal-ads.example\\nfull:adtng.com\\nfull:sub.adtng.com\\nfull:exact.example\\nkeyword:-ad.sm.cn\\nkeyword:adtng.com\\n' ;;
     *PersianBlockerAds*) printf 'example.com\\nsafe.example.com\\nads.example.com\\nadtng.com\\n' ;;
     *exclusions*) printf '@@||SAFE.EXAMPLE.COM^\\n' ;;
     *GoodbyeAds*) exit 1 ;;
@@ -100,15 +101,37 @@ esac
         )
         self.assertEqual(
             (self.work / "domains/category-ads-all.txt").read_text().splitlines(),
-            ["ads.example.com", "full:example.com", "loyal-ads.example"],
+            ["ads.example.com", "full:exact.example", "full:example.com", "keyword:-ad.sm.cn", "loyal-ads.example"],
         )
 
-    def test_geosite_export_preserves_exact_and_suffix_matching(self):
-        from scripts.export_geosite import read_domains
+    def test_geosite_export_preserves_keyword_matching_in_srs(self):
+        from scripts.export_geosite import export
 
         dataset = self.work / "sample.txt"
-        dataset.write_text("domain:example.ir\nfull:example.com\n", encoding="utf-8")
-        self.assertEqual(read_domains(dataset), (["example.com"], ["example.ir"]))
+        dataset.write_text("domain:example.ir\nfull:example.com\nkeyword:-ad.sm.cn\n", encoding="utf-8")
+        for folder in ("srs", "mrs"):
+            (self.work / folder).mkdir()
+
+        def capture(command, *, check):
+            self.assertTrue(check)
+            if command[0] == "sing-box":
+                self.assertEqual(json.loads(command[-1].read_text(encoding="utf-8")), {
+                    "version": 2,
+                    "rules": [
+                        {"domain": ["example.com"]},
+                        {"domain_suffix": ["example.ir"]},
+                        {"domain_keyword": ["-ad.sm.cn"]},
+                    ],
+                })
+                command[-2].write_bytes(b"srs")
+            else:
+                self.assertEqual(command[-2].read_text(encoding="utf-8").splitlines(),
+                                 ["example.com", "+.example.ir"])
+                command[-1].write_bytes(b"mrs")
+
+        with patch("scripts.export_geosite.subprocess.run", side_effect=capture) as compile_rules:
+            export(self.work, "sample", "sing-box", "mihomo")
+        self.assertEqual(compile_rules.call_count, 2)
 
     def test_amnezia_export_uses_ipv4_cidrs_as_hostnames(self):
         from scripts.export_amnezia import export

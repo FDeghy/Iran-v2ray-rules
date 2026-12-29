@@ -14,22 +14,35 @@ def read_domains(path):
 
 
 def prune_domains(path, allowlist):
-    domains = read_domains(path)
+    domains = set()
     exact = set()
+    keywords = set()
+    for rule in read_domains(path):
+        if rule.startswith("full:"):
+            exact.add(rule.removeprefix("full:"))
+        elif rule.startswith("keyword:"):
+            keywords.add(rule.removeprefix("keyword:"))
+        else:
+            domains.add(rule.removeprefix("domain:"))
+
     if allowlist:
         allowed = read_domains(allowlist)
         allowed_parents = {parent for domain in allowed for parent in suffixes(domain)}
-        domains = {
-            domain for domain in domains - allowed
-            if not any(parent in allowed for parent in suffixes(domain))
+        domains = {domain for domain in domains - allowed if allowed.isdisjoint(suffixes(domain))}
+        exact = {domain for domain in exact - allowed if allowed.isdisjoint(suffixes(domain))}
+        keywords = {
+            keyword for keyword in keywords
+            if not any(keyword in domain or domain in keyword for domain in allowed)
         }
         # A suffix rule would cover the exception. Keep the parent itself as an exact match.
-        exact = {f"full:{domain}" for domain in domains & allowed_parents}
+        exact.update(domains & allowed_parents)
         domains -= allowed_parents
-    return sorted(exact.union(
-        domain for domain in domains
-        if not any(parent in domains for parent in suffixes(domain))
-    ))
+
+    return sorted(
+        {domain for domain in domains if domains.isdisjoint(suffixes(domain))}
+        | {f"full:{domain}" for domain in exact}
+        | {f"keyword:{keyword}" for keyword in keywords}
+    )
 
 
 def valid_ips(lines):
