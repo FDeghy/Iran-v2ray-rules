@@ -13,9 +13,12 @@ download_list() {
 }
 
 download_url() {
+    local status=0
     curl --proto '=https' --proto-redir '=https' \
-        --connect-timeout 15 --max-time 120 --retry 3 -fsSL "$1" || return
+        --connect-timeout 15 --max-time 120 --retry 3 -fsSL "$1" || status=$?
+    # Terminate a partial download so the next list cannot merge into its last line.
     printf '\n'
+    return "$status"
 }
 
 normalize_domains() {
@@ -37,7 +40,9 @@ normalize_domains() {
 } > "$work_dir/persian-blocker.txt"
 
 {
-    download_url https://hagezi-mirror.dnsbunker.org/wildcard/light-onlydomains.txt
+    # The mirror is a supplementary source; do not fail the build if it is unavailable.
+    download_url https://hagezi-mirror.dnsbunker.org/wildcard/light-onlydomains.txt ||
+        echo "warning: HaGeZi download failed; continuing with the remaining ad sources" >&2
     download_list 'repos/Loyalsoldier/v2ray-rules-dat/contents/reject-list.txt?ref=release'
 } > "$work_dir/additional.txt"
 
