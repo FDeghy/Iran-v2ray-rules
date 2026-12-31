@@ -12,6 +12,12 @@ download_list() {
     printf '\n'
 }
 
+download_url() {
+    curl --proto '=https' --proto-redir '=https' \
+        --connect-timeout 15 --max-time 120 --retry 3 -fsSL "$1" || return
+    printf '\n'
+}
+
 normalize_domains() {
     local prefix="$1"
     shift
@@ -31,7 +37,7 @@ normalize_domains() {
 } > "$work_dir/persian-blocker.txt"
 
 {
-    download_list repos/hagezi/dns-blocklists/contents/wildcard/light-onlydomains.txt
+    download_url https://hagezi-mirror.dnsbunker.org/wildcard/light-onlydomains.txt
     download_list 'repos/Loyalsoldier/v2ray-rules-dat/contents/reject-list.txt?ref=release'
 } > "$work_dir/additional.txt"
 
