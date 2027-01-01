@@ -26,7 +26,17 @@ jobs:
         env:
           DOWNLOAD_TOKEN: ${{ secrets.IP2LOCATION_DOWNLOAD_TOKEN }}
         run: |
-          curl --connect-timeout 15 -fsSL "https://www.ip2location.com/download/?token=${DOWNLOAD_TOKEN}&file=DB1LITECSV" -o IP2LOCATION-LITE-DB1.CSV.ZIP
+          if [[ -z "$DOWNLOAD_TOKEN" ]]; then
+            echo "::error::IP2LOCATION_DOWNLOAD_TOKEN is missing."
+            exit 1
+          fi
+          curl --connect-timeout 15 -fsSL --get \
+            --data-urlencode "token=$DOWNLOAD_TOKEN" --data "file=DB1LITECSV" \
+            https://www.ip2location.com/download -o IP2LOCATION-LITE-DB1.CSV.ZIP
+          if ! unzip -tq IP2LOCATION-LITE-DB1.CSV.ZIP >/dev/null 2>&1; then
+            echo "::error::IP2Location returned an invalid ZIP. Check download access for DB1LITECSV."
+            exit 1
+          fi
           unzip IP2LOCATION-LITE-DB1.CSV.ZIP -d IP2LOCATION-LITE-DB1
 
       - name: install ip2location-csv-converter script
